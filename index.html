@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Location Tracker</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="warehouseScreen" class="warehouse-screen">
+      <div class="brand-card">
+        <p class="eyebrow">Warehouse Scanner System</p>
+        <h1>Material Location Tracker</h1>
+        <p class="subtitle">Choose the warehouse first. Then scan barcode / QR code one by one, or search by material code and description.</p>
+        <div class="warehouse-grid">
+          <button class="warehouse-card" data-city="jeddah">
+            <span>Jeddah</span>
+            <strong>Open Jeddah Warehouse</strong>
+          </button>
+          <button class="warehouse-card" data-city="riyadh">
+            <span>Riyadh</span>
+            <strong>Open Riyadh Warehouse</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scannerScreen" class="scanner-screen hidden">
+      <header class="topbar">
+        <button id="backToWarehouse" class="back-btn" aria-label="Back to warehouse selection">←</button>
+        <div>
+          <p class="eyebrow">Active Warehouse</p>
+          <h1 id="warehouseTitle">Jeddah Warehouse</h1>
+        </div>
+        <div class="data-count"><span id="totalMaterials">0</span><small>Materials</small></div>
+      </header>
+
+      <section class="scan-layout">
+        <div class="input-card">
+          <div class="section-title">
+            <p class="eyebrow">Fast Scanner</p>
+            <h2>Scan one by one</h2>
+          </div>
+          <label for="scanInput">Barcode / QR Code / Material Code</label>
+          <input id="scanInput" type="text" inputmode="text" autocomplete="off" placeholder="Scan or type code" autofocus />
+        </div>
+
+        <div id="resultPanel" class="result-card empty">
+          <div class="empty-state">
+            <div class="scan-icon">▣</div>
+            <h2>Ready to scan</h2>
+            <p>Zone and Bin will appear here in large size.</p>
+          </div>
+        </div>
+
+        <div class="manual-search-card">
+          <div class="section-title small-gap">
+            <p class="eyebrow">Manual Search</p>
+            <h2>Search material</h2>
+          </div>
+          <input id="searchInput" type="search" placeholder="Search code or description" />
+          <div id="searchResults" class="results-list"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="data/material-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
